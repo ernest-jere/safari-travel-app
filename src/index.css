@@ -3,9 +3,9 @@
 
 /* === DESIGN-TOKENS:START (do not edit manually) === */
 @theme inline {
-  --color-brand-emerald-500: #10b981;
-  --color-brand-amber-400: #fbbf24;
-  --color-brand-emeraid-600: #009966;
+  --color-brand-emerald-500: #fbbf24;
+  --color-brand-amber-400: #fbff24;
+  --color-brand-emeraid-600: #fbbf00;
   --color-neutral-white: #ffffff;
   --color-neutral-slate-100: #f1f5f9;
   --color-neutral-slate-400: #94a3b8;
