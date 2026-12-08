@@ -1,122 +1,82 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React, { useState, useEffect, useMemo } from 'react';
+import Navbar from './components/Navbar';
+import HeroSearch from './components/HeroSearch';
+import AttractionsGrid from './components/AttractionsGrid';
+import DestinationsAndReviews from './components/DestinationsAndReviews';
+import BookingModal from './components/BookingModal';
+import { ATTRACTIONS } from './data/travelData';
 
-function App() {
-  const [count, setCount] = useState(0)
+const USD_TO_ZAR_RATE = 18.25;
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState(true);
+  const [currency, setCurrency] = useState('ZAR');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedRegion, setSelectedRegion] = useState('All');
+  const [guests, setGuests] = useState(2);
+  const [selectedAttraction, setSelectedAttraction] = useState(null);
+
+  // Sync .dark class on <html> so your Tailwind v4 .dark CSS variables switch automatically
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [darkMode]);
+
+  const filteredAttractions = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return ATTRACTIONS.filter((item) => {
+      const matchesRegion = selectedRegion === 'All' || item.region === selectedRegion;
+      const matchesQuery =
+        !query ||
+        item.title.toLowerCase().includes(query) ||
+        item.location.toLowerCase().includes(query) ||
+        item.region.toLowerCase().includes(query);
+      return matchesRegion && matchesQuery;
+    });
+  }, [searchQuery, selectedRegion]);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="min-h-screen bg-bg-canvas text-text-body font-body antialiased selection:bg-brand-primary selection:text-text-inverse">
+      <Navbar
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        currency={currency}
+        onToggleCurrency={() => setCurrency((prev) => (prev === 'ZAR' ? 'USD' : 'ZAR'))}
+      />
 
-      <div className="ticks"></div>
+      <main>
+        <HeroSearch
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedRegion={selectedRegion}
+          onRegionChange={setSelectedRegion}
+          guests={guests}
+          onGuestsChange={setGuests}
+        />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <AttractionsGrid
+          attractions={filteredAttractions}
+          selectedRegion={selectedRegion}
+          onRegionChange={setSelectedRegion}
+          currency={currency}
+          fxRate={USD_TO_ZAR_RATE}
+          onSelectAttraction={setSelectedAttraction}
+        />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <DestinationsAndReviews onSelectRegion={setSelectedRegion} />
+      </main>
+
+      <BookingModal
+        attraction={selectedAttraction}
+        guests={guests}
+        currency={currency}
+        fxRate={USD_TO_ZAR_RATE}
+        onClose={() => setSelectedAttraction(null)}
+      />
+    </div>
+  );
 }
-
-export default App

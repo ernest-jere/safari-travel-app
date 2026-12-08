@@ -15,11 +15,11 @@
   --color-neutral-slate-200: #e2e8f0;
   --font-heading: "Poppins", sans-serif;
   --font-body: "Inter", sans-serif;
-  --radius-sm: 8px;
-  --radius-lg: 16px;
-  --radius-pill: 9999px;
-  --spacing-card-gap: 24px;
-  --radius-spacing-section-y: 0px;
+  --radius-sm: 8;
+  --radius-lg: 16;
+  --radius-pill: 9999;
+  --spacing-card-gap: 24;
+  --spacing-section-y: 72;
   --color-bg-canvas: var(--bg-canvas);
   --color-bg-surface-card: var(--bg-surface-card);
   --color-bg-surface-glass: var(--bg-surface-glass);
