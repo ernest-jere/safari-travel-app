@@ -14,9 +14,9 @@ export const ATTRACTIONS = [
     image: 'https://images.unsplash.com/photo-1667903717737-912ad0faeccf?q=80&w=492&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
   },
   {
-    id: 2,Serengeti, Tanzania,
+    id: 2,
     title: 'Serengeti Great Migration Luxury Camp',
-    location: '',
+    location: 'Serengeti, Tanzania',
     region: 'East Africa',
     duration: '5 Days / 4 Nights',
     rating: 4.9,
