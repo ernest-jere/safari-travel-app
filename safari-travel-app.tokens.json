@@ -1,0 +1,221 @@
+{
+  "Primitives/Mode 1": {
+    "brand": {
+      "emerald-500": {
+        "$value": "#fbbf24",
+        "$type": "color"
+      },
+      "amber-400": {
+        "$value": "#fbff24",
+        "$type": "color"
+      },
+      "emeraid-600": {
+        "$value": "#fbbf00",
+        "$type": "color"
+      }
+    },
+    "neutral": {
+      "white": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "slate-100": {
+        "$value": "#f1f5f9",
+        "$type": "color"
+      },
+      "slate-400": {
+        "$value": "#94a3b8",
+        "$type": "color"
+      },
+      "obsidian-900": {
+        "$value": "#111827",
+        "$type": "color"
+      },
+      "obsidian-950": {
+        "$value": "#090d16",
+        "$type": "color"
+      },
+      "slate-600": {
+        "$value": "#45556c",
+        "$type": "color"
+      },
+      "slate-200": {
+        "$value": "#e2e8f0",
+        "$type": "color"
+      }
+    },
+    "font": {
+      "heading": {
+        "$value": "Poppins",
+        "$type": "text"
+      },
+      "body": {
+        "$value": "Inter",
+        "$type": "text"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        "$value": 8,
+        "$type": "number"
+      },
+      "lg": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        "$value": 16,
+        "$type": "number"
+      },
+      "pill": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        "$value": 9999,
+        "$type": "number"
+      }
+    },
+    "spacing": {
+      "card-gap": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        },
+        "$value": 24,
+        "$type": "number"
+      },
+      "section-y": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        },
+        "$value": 72,
+        "$type": "number"
+      }
+    }
+  },
+  "Semantics/Mode 1": {
+    "dark": {
+      "bg": {
+        "canvas": {
+          "$value": "{neutral.obsidian-950}",
+          "$type": "color"
+        },
+        "surface-card": {
+          "$value": "{neutral.obsidian-900}",
+          "$type": "color"
+        },
+        "surface-glass": {
+          "$value": "{neutral.obsidian-900}",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "heading": {
+          "$value": "{neutral.white}",
+          "$type": "color"
+        },
+        "body": {
+          "$value": "{neutral.slate-400}",
+          "$type": "color"
+        },
+        "inverse": {
+          "$value": "{neutral.white}",
+          "$type": "color"
+        }
+      },
+      "brand": {
+        "primary": {
+          "$value": "{brand.emerald-500}",
+          "$type": "color"
+        },
+        "primary-hover": {
+          "$value": "{brand.emeraid-600}",
+          "$type": "color"
+        }
+      },
+      "status": {
+        "rating": {
+          "$value": "{brand.amber-400}",
+          "$type": "color"
+        }
+      },
+      "border": {
+        "subtle": {
+          "$value": "{neutral.slate-600}",
+          "$type": "color"
+        }
+      }
+    },
+    "light": {
+      "bg": {
+        "canvas": {
+          "$value": "{neutral.white}",
+          "$type": "color"
+        },
+        "surface-card": {
+          "$value": "{neutral.slate-100}",
+          "$type": "color"
+        },
+        "surface-glass": {
+          "$value": "{neutral.white}",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "heading": {
+          "$value": "{neutral.obsidian-950}",
+          "$type": "color"
+        },
+        "body": {
+          "$value": "{neutral.slate-600}",
+          "$type": "color"
+        },
+        "inverse": {
+          "$value": "{neutral.white}",
+          "$type": "color"
+        }
+      },
+      "brand": {
+        "primary": {
+          "$value": "{brand.emerald-500}",
+          "$type": "color"
+        },
+        "primary-hover": {
+          "$value": "{brand.emeraid-600}",
+          "$type": "color"
+        }
+      },
+      "status": {
+        "rating": {
+          "$value": "{brand.amber-400}",
+          "$type": "color"
+        }
+      },
+      "border": {
+        "subtle": {
+          "$value": "{neutral.slate-200}",
+          "$type": "color"
+        }
+      }
+    }
+  },
+  "$themes": [],
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "Primitives/Mode 1",
+      "Semantics/Mode 1"
+    ]
+  }
+}
