@@ -19,7 +19,7 @@ export default function HeroSearch({
     <section id="hero" className="relative py-16 md:py-24 overflow-hidden">
       {/* Safari Sunset Backdrop */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-75 pointer-events-none"
+        className="absolute inset-0 bg-cover bg-center opacity-85 pointer-events-none"
         style={{
           backgroundImage:
             "url('https://images.unsplash.com/photo-1709402606682-400133d92ab2?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"
